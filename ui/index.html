@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Workspace Assistant</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<nav id="side" aria-label="Projects and chats">
+  <div id="list"></div>
+  <div class="foot">
+    <button id="addFolder">Add project folder</button>
+    <button id="openSettings">Settings</button>
+  </div>
+</nav>
+<main>
+  <header>
+    <h1 id="title"></h1>
+    <span id="where"></span>
+    <button id="toggleRoom">Room</button>
+  </header>
+  <div id="log" aria-live="polite"></div>
+  <form id="composer">
+    <textarea id="input" rows="3" aria-label="Message"></textarea>
+    <div class="row">
+      <select id="agent" aria-label="Agent"></select>
+      <select id="model" aria-label="Model"></select>
+      <select id="auto" aria-label="File edits">
+        <option value="">Ask before edits</option>
+        <option value="1">Edit files without asking</option>
+      </select>
+      <span id="tokens"></span>
+      <button type="button" id="stop" hidden>Stop</button>
+      <button type="submit" id="send" class="main">Send</button>
+    </div>
+  </form>
+</main>
+<aside id="room" aria-label="Room"><canvas id="stage"></canvas><p id="status" role="status"></p></aside>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <form method="dialog">
+    <h2 id="settingsTitle">Settings</h2>
+    <label>Theme <select name="theme"><option value="system">Same as the computer</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label>Colour <input type="color" name="accent"></label>
+    <label>Agent for new chats <select name="agent"></select></label>
+    <h3>Accounts</h3>
+    <div class="row" id="accounts"></div>
+    <p class="hint">Each button opens a terminal where you sign in. This app has its own sign-ins, apart from the ones you use elsewhere, and never sees your password.</p>
+    <p class="hint bad" id="accountError" role="alert"></p>
+    <label>Character name <input name="name" maxlength="40"></label>
+    <label class="tall">Personality <textarea name="personality" rows="3" maxlength="2000"></textarea></label>
+    <p class="hint">Used in chat replies only. Code, files and commit messages stay neutral. Running chats pick it up when they start again.</p>
+    <div class="line"><span>3D model: <b id="modelName"></b></span> <button type="button" id="pickModel">Use your own model</button> <button type="button" id="dropModel">Use the built-in one</button></div>
+    <p class="hint">A .glb or .vrm file. It stays on this computer. Only use models you have the right to use.</p>
+    <label class="tall">Folders only for Claude Code <textarea name="claudeOnly" rows="2" placeholder="company-name, client-repo"></textarea></label>
+    <p class="hint">Words separated by commas. If one is in a folder's path or git address, the other agents won't start there.</p>
+    <div class="row end"><button value="cancel">Cancel</button><button value="save" class="main">Save</button></div>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmText">
+  <form method="dialog"><p id="confirmText"></p><div class="row end"><button value="cancel" autofocus>Cancel</button><button value="yes" class="main" id="confirmYes"></button></div></form>
+</dialog>
+</body>
+</html>
