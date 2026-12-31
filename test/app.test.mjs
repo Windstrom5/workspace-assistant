@@ -31,7 +31,8 @@ async function run(t, agent, allow) {
   const timer = setTimeout(finish, 15000);
   s.send('hello');
   await end;
-  clearTimeout(timer); s.close();
+  clearTimeout(timer);
+  await s.close(); // Windows does not delete a folder that a running program uses
   return { chat, seen, s };
 }
 
