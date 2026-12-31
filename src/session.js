@@ -76,7 +76,7 @@ class Session {
     this.driver.send(t);
   }
   stop() { this.driver?.stop(); }
-  close() { const d = this.driver; this.driver = null; d?.close(); }
+  close() { const d = this.driver; this.driver = null; return d?.close(); }
 
   answer(id, a) {
     const i = this.byId.get(id);

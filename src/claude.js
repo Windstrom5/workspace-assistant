@@ -25,7 +25,7 @@ class Claude {
   stop() { this.stopping = true; this.control({ subtype: 'interrupt' }); }
   setAuto(on) { this.control({ subtype: 'set_permission_mode', mode: on ? 'acceptEdits' : 'default' }); }
   setModel(m) { this.control({ subtype: 'set_model', model: m || 'default' }); }
-  close() { this.p.kill(); }
+  close() { return this.p.kill(); }
 
   answer(id, { allow, always, answers }) {
     const a = this.asks.get(id);

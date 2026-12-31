@@ -43,7 +43,7 @@ class Rpc {
   }
   setAuto(on) { this.auto = on; }
   setModel(m) { this.model = m; }
-  close() { this.p.kill(); }
+  close() { return this.p.kill(); }
   answer(id, a) { const then = this.asks.get(id); if (then) { this.asks.delete(id); then(a); } }
   stop() {
     if (!this.busy) return;

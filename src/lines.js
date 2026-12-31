@@ -24,14 +24,17 @@ function jsonProcess({ cmd, args, cwd, env }, onObject, closed) {
   eachLine(p.stderr, (l) => { last = l.slice(0, 300); });
   p.stdin.on('error', () => {});
   p.on('error', (e) => end(e.message));
+  const ended = new Promise((ok) => { p.on('close', ok); p.on('error', ok); });
   p.on('close', (code) => end(last || (code ? `It ended with code ${code}.` : '')));
   return {
     write(o) { if (!over && p.stdin.writable) p.stdin.write(JSON.stringify(o) + '\n'); },
+    /** Resolves when the program has ended. */
     kill() {
-      if (over || !p.pid) return;
+      if (over || !p.pid) return ended;
       // On Windows, ending a process leaves its children running.
       if (win) spawn('taskkill', ['/pid', String(p.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' }).on('error', () => p.kill());
       else p.kill();
+      return ended;
     },
   };
 }
